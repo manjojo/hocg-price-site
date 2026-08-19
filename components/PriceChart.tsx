@@ -44,7 +44,7 @@ export default function PriceChart({ data }: { data: PricePoint[] }) {
             width={60}
             tickFormatter={(v: number) => `¥${v.toLocaleString()}`}
           />
-          <Tooltip formatter={(v: number) => [`¥${v.toLocaleString()}`, "가격"]} />
+          <Tooltip formatter={(v) => [`¥${Number(v).toLocaleString()}`, "가격"]} />
           <Line type="monotone" dataKey="price" stroke="#4f46e5" dot={false} strokeWidth={2} />
         </LineChart>
       </ResponsiveContainer>
