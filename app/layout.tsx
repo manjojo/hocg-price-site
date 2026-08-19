@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { CartProvider } from "@/contexts/CartContext";
+import CartButton from "@/components/CartButton";
+import ExchangeRateBadge from "@/components/ExchangeRateBadge";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -23,11 +26,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="ko">
+      <body className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
+        <CartProvider>
+          {children}
+          <CartButton />
+        </CartProvider>
+      </body>
     </html>
   );
 }
