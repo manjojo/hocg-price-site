@@ -180,22 +180,23 @@ export async function getCardDetail(id: number) {
     args: [card.card_id, id],
   });
 
-  // 이 카드(이 재수록판)의 가격 변동 이력 (시간순)
+  // 이 카드(이 재수록판)의 가격 변동 이력 - 최신 10개만, 그래프엔 시간순으로 표시
   const historyResult = await db.execute({
     sql: `
-      SELECT scraped_at, sell_price
+      SELECT scraped_at, sell_price, stock_raw
       FROM price_history
       WHERE card_row_id = ?
-      ORDER BY scraped_at ASC
+      ORDER BY scraped_at DESC
+      LIMIT 10
     `,
     args: [id],
   });
 
   type OtherPrint = { id: number; set_code: string; rarity: string; sell_price: number | null };
-  type PricePoint = { scraped_at: string; sell_price: number | null };
+  type PricePoint = { scraped_at: string; sell_price: number | null; stock_raw: string | null };
   return {
     card,
     others: othersResult.rows as unknown as OtherPrint[],
-    priceHistory: historyResult.rows as unknown as PricePoint[],
+    priceHistory: (historyResult.rows as unknown as PricePoint[]).reverse(),
   };
 }

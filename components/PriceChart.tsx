@@ -2,7 +2,19 @@
 
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts";
 
-type PricePoint = { scraped_at: string; sell_price: number | null };
+type PricePoint = { scraped_at: string; sell_price: number | null; stock_raw?: string | null };
+
+function CustomTooltip({ active, payload, label }: any) {
+  if (!active || !payload || payload.length === 0) return null;
+  const point = payload[0].payload;
+  return (
+    <div className="bg-white border rounded shadow-sm px-3 py-2 text-xs">
+      <div className="text-gray-500 mb-1">{label}</div>
+      <div className="font-semibold">¥{Number(point.price).toLocaleString()}</div>
+      {point.stock && <div className="text-gray-500 mt-0.5">재고: {point.stock}</div>}
+    </div>
+  );
+}
 
 export default function PriceChart({ data }: { data: PricePoint[] }) {
   const chartData = data
@@ -16,6 +28,7 @@ export default function PriceChart({ data }: { data: PricePoint[] }) {
         hour12: false,
       }),
       price: d.sell_price as number,
+      stock: d.stock_raw ?? null,
     }));
 
   if (chartData.length < 2) {
@@ -29,6 +42,7 @@ export default function PriceChart({ data }: { data: PricePoint[] }) {
   return (
     <div className="mt-4">
       <h3 className="text-sm font-semibold mb-2">가격 추이</h3>
+      <p className="text-xs text-gray-400 mb-1">그래프의 점에 마우스를 올리면(모바일은 탭) 해당 시점의 재고도 같이 보여요.</p>
       <ResponsiveContainer width="100%" height={220}>
         <LineChart data={chartData} margin={{ bottom: 40 }}>
           <XAxis
@@ -44,8 +58,8 @@ export default function PriceChart({ data }: { data: PricePoint[] }) {
             width={60}
             tickFormatter={(v: number) => `¥${v.toLocaleString()}`}
           />
-          <Tooltip formatter={(v) => [`¥${Number(v).toLocaleString()}`, "가격"]} />
-          <Line type="monotone" dataKey="price" stroke="#4f46e5" dot={false} strokeWidth={2} />
+          <Tooltip content={<CustomTooltip />} />
+          <Line type="monotone" dataKey="price" stroke="#4f46e5" dot={{ r: 3 }} strokeWidth={2} />
         </LineChart>
       </ResponsiveContainer>
     </div>

@@ -24,7 +24,7 @@ type CardDetail = {
 };
 
 type OtherPrint = { id: number; set_code: string; rarity: string; sell_price: number | null };
-type PricePoint = { scraped_at: string; sell_price: number | null };
+type PricePoint = { scraped_at: string; sell_price: number | null; stock_raw: string | null };
 
 export default function CardModal({
   cardId,
