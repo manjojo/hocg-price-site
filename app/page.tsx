@@ -1,6 +1,9 @@
 import InfiniteCardList from "@/components/InfiniteCardList";
 import CartSidebar from "@/components/CartSidebar";
 
+// 이 페이지는 DB의 최신 환율/카드 정보를 매번 새로 조회해야 하므로 정적 캐싱하지 않음
+export const dynamic = "force-dynamic";
+
 export default function Home() {
   return (
     <div className="max-w-7xl mx-auto p-4 flex flex-col md:flex-row gap-6">
