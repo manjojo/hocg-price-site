@@ -159,9 +159,9 @@ export default function CartContents() {
             <div className="flex justify-between items-center text-sm mt-1">
               <span className="text-gray-500">참고 금액</span>
               <span className="text-right">
-                <span className="font-bold">₩{referenceAmount?.toLocaleString()}</span>
+                <span className="font-bold text-base">¥{referenceAmountJpy.toLocaleString()}</span>
                 <span className="block text-xs text-gray-500">
-                  ¥{referenceAmountJpy.toLocaleString()}
+                  ₩{referenceAmount?.toLocaleString()}
                 </span>
               </span>
             </div>
