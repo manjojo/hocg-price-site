@@ -32,13 +32,13 @@ export default function Filters({
         placeholder="카드 이름/번호 검색"
         value={value.search}
         onChange={(e) => update({ search: e.target.value })}
-        className="border rounded px-3 py-2 text-sm flex-1 min-w-[160px] bg-white"
+        className="border border-gray-300 dark:border-white rounded px-3 py-2 text-sm flex-1 min-w-[160px] bg-white dark:bg-black dark:text-white"
       />
 
       <select
         value={value.sort}
         onChange={(e) => update({ sort: e.target.value })}
-        className="border rounded px-2 py-2 text-sm bg-white"
+        className="border border-gray-300 dark:border-white rounded px-2 py-2 text-sm bg-white dark:bg-black dark:text-white"
       >
         <option value="latest">최신순</option>
         <option value="price_desc">가격 높은순</option>
@@ -49,7 +49,7 @@ export default function Filters({
       <select
         value={value.cardType}
         onChange={(e) => update({ cardType: e.target.value, supportSubtype: "", isLimited: "" })}
-        className="border rounded px-2 py-2 text-sm bg-white"
+        className="border border-gray-300 dark:border-white rounded px-2 py-2 text-sm bg-white dark:bg-black dark:text-white"
       >
         <option value="">전체 타입</option>
         {CARD_TYPES.map((t) => (
@@ -62,7 +62,7 @@ export default function Filters({
       <select
         value={value.color}
         onChange={(e) => update({ color: e.target.value })}
-        className="border rounded px-2 py-2 text-sm bg-white"
+        className="border border-gray-300 dark:border-white rounded px-2 py-2 text-sm bg-white dark:bg-black dark:text-white"
       >
         <option value="">전체 색상</option>
         {COLORS.map((c) => (
@@ -77,7 +77,7 @@ export default function Filters({
           <select
             value={value.supportSubtype}
             onChange={(e) => update({ supportSubtype: e.target.value })}
-            className="border rounded px-2 py-2 text-sm bg-white"
+            className="border border-gray-300 dark:border-white rounded px-2 py-2 text-sm bg-white dark:bg-black dark:text-white"
           >
             <option value="">전체 서브타입</option>
             {SUPPORT_SUBTYPES.map((s) => (
@@ -87,7 +87,7 @@ export default function Filters({
             ))}
           </select>
 
-          <label className="flex items-center gap-1 text-sm border rounded px-2 py-2 bg-white">
+          <label className="flex items-center gap-1 text-sm border border-gray-300 dark:border-white rounded px-2 py-2 bg-white dark:bg-black dark:text-white">
             <input
               type="checkbox"
               checked={value.isLimited === "1"}

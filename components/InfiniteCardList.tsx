@@ -154,7 +154,7 @@ export default function InfiniteCardList() {
       <Filters value={filters} onChange={setFilters} />
 
       {cards.length === 0 && !loading ? (
-        <p className="text-center text-gray-500 mt-8">조건에 맞는 카드가 없습니다.</p>
+        <p className="text-center text-gray-500 dark:text-gray-300 mt-8">조건에 맞는 카드가 없습니다.</p>
       ) : (
         <div style={{ position: "relative", height: rowVirtualizer.getTotalSize() }}>
           {virtualItems.map((virtualRow) => {
@@ -177,7 +177,7 @@ export default function InfiniteCardList() {
                 }}
               >
                 {isLoaderRow ? (
-                  <div className="text-center py-4 text-sm text-gray-400">불러오는 중...</div>
+                  <div className="text-center py-4 text-sm text-gray-400 dark:text-gray-300">불러오는 중...</div>
                 ) : (
                   <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-5 pb-5">
                     {rowCards.map((card) => (
@@ -247,7 +247,7 @@ function CardItem({ card, onLongPress }: { card: CardRow; onLongPress: () => voi
       onPointerUp={handlePointerUp}
       onPointerLeave={clearTimer}
       onContextMenu={(e) => e.preventDefault()} // 모바일 길게 누르기 시 기본 메뉴 방지
-      className={`border rounded-lg p-3 flex flex-col items-center text-center bg-white hover:shadow-md transition-all text-left select-none ${
+      className={`border border-gray-200 dark:border-white rounded-lg p-3 flex flex-col items-center text-center bg-white dark:bg-black hover:shadow-md transition-all text-left select-none ${
         justAdded ? "ring-2 ring-green-400" : ""
       }`}
     >
@@ -259,23 +259,23 @@ function CardItem({ card, onLongPress }: { card: CardRow; onLongPress: () => voi
           loading="lazy"
         />
       ) : (
-        <div className="w-full aspect-[63/88] bg-gray-100 rounded flex items-center justify-center text-xs text-gray-400">
+        <div className="w-full aspect-[63/88] bg-gray-100 dark:bg-gray-900 rounded flex items-center justify-center text-xs text-gray-400 dark:text-gray-400">
           이미지 없음
         </div>
       )}
-      <div className="mt-2 text-base font-medium line-clamp-2 text-center w-full">{card.name_kr || card.name}</div>
-      <div className="text-sm text-gray-500 mt-0.5">
+      <div className="mt-2 text-base font-medium line-clamp-2 text-center w-full dark:text-white">{card.name_kr || card.name}</div>
+      <div className="text-sm text-gray-500 dark:text-gray-300 mt-0.5">
         {card.card_id} · {card.rarity}
       </div>
-      <div className="mt-1 font-bold text-base">
+      <div className="mt-1 font-bold text-base dark:text-white">
         {card.sell_price != null ? `¥${card.sell_price.toLocaleString()}` : "가격 정보 없음"}
       </div>
       {card.sell_price != null && krwRate != null && (
-        <div className="text-xs text-gray-500">
+        <div className="text-xs text-gray-500 dark:text-gray-300">
           ₩{jpyToKrw(card.sell_price, krwRate).toLocaleString()}
         </div>
       )}
-      {justAdded && <div className="text-xs text-green-600 mt-1">담았습니다</div>}
+      {justAdded && <div className="text-xs text-green-600 dark:text-green-400 mt-1">담았습니다</div>}
     </button>
   );
 }

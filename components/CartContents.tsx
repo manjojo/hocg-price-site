@@ -24,7 +24,7 @@ export default function CartContents() {
   const captureRef = useRef<HTMLDivElement>(null);
 
   if (items.length === 0) {
-    return <p className="text-gray-400 text-sm py-8 text-center">담긴 카드가 없습니다.</p>;
+    return <p className="text-gray-400 dark:text-gray-300 text-sm py-8 text-center">담긴 카드가 없습니다.</p>;
   }
 
   const totalKrw = krwRate != null ? jpyToKrw(totalPrice, krwRate) : null;
@@ -177,7 +177,7 @@ export default function CartContents() {
         {capturing ? "이미지 생성 중..." : "이미지로 저장"}
       </button>
 
-      <button onClick={clearCart} className="mt-2 w-full text-sm text-gray-500 underline">
+      <button onClick={clearCart} className="mt-2 w-full text-sm text-gray-500 dark:text-gray-300 underline">
         비우기
       </button>
     </>
