@@ -58,7 +58,7 @@ const CARD_MASTER_JOIN = `
     LEFT JOIN sets s ON s.set_code = c.set_code
     LEFT JOIN card_master cm_exact
       ON cm_exact.card_id = c.card_id AND cm_exact.rarity = c.rarity
-      AND s.set_name IS NOT NULL
+      AND s.set_name IS NOT NULL AND s.set_name != ''
       AND INSTR(cm_exact.expansion_text, s.set_name) > 0
     LEFT JOIN card_master cm_default
       ON cm_default.card_id = c.card_id AND cm_default.rarity = c.rarity
