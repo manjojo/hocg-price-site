@@ -31,6 +31,11 @@ export default function CartContents() {
   const referenceAmount = totalKrw != null ? Math.round((totalKrw * percent) / 100) : null;
   const referenceAmountJpy = Math.round((totalPrice * percent) / 100);
 
+  // 화면에 보일 땐 시스템 다크모드를 따르고, "이미지로 저장" 캡처 순간만
+  // 항상 밝은 배경/어두운 글자로 강제 고정 (다크모드에서 흰 글자가 그대로 찍혀
+  // 안 보이는 이미지가 되는 걸 방지)
+  const c = (normal: string, forcedLight: string) => (capturing ? forcedLight : normal);
+
   async function handleDownload() {
     if (!captureRef.current) return;
     setCapturing(true);
@@ -58,7 +63,7 @@ export default function CartContents() {
 
   return (
     <>
-      <div ref={captureRef} className="bg-white p-2">
+      <div ref={captureRef} className={c("bg-white dark:bg-black", "bg-white") + " p-2"}>
         {capturing && (
           <div className="text-center text-sm text-gray-500 mb-3 pb-2 border-b">
             hOCG 카드 가격 - 거래 참고용 ({new Date().toLocaleString("ko-KR")})
@@ -69,7 +74,7 @@ export default function CartContents() {
             )}
           </div>
         )}
-        <ul className="divide-y">
+        <ul className={c("divide-y divide-gray-200 dark:divide-gray-700", "divide-y")}>
           {items.map((item) => (
             <li key={item.id} className="py-3 flex gap-3 items-center">
               {item.image_url ? (
@@ -79,19 +84,21 @@ export default function CartContents() {
                   className="w-12 aspect-[63/88] object-cover rounded"
                 />
               ) : (
-                <div className="w-12 aspect-[63/88] bg-gray-100 rounded" />
+                <div className={c("w-12 aspect-[63/88] bg-gray-100 dark:bg-gray-900 rounded", "w-12 aspect-[63/88] bg-gray-100 rounded")} />
               )}
               <div className="flex-1 min-w-0">
-                <div className="text-sm font-medium truncate">{item.name_kr || item.name}</div>
-                <div className="text-xs text-gray-500">
+                <div className={c("text-sm font-medium truncate dark:text-white", "text-sm font-medium truncate")}>
+                  {item.name_kr || item.name}
+                </div>
+                <div className={c("text-xs text-gray-500 dark:text-gray-300", "text-xs text-gray-500")}>
                   {item.card_id} · {item.rarity}
                   {capturing && ` · 수량 ${item.quantity}`}
                 </div>
-                <div className="text-sm font-bold">
+                <div className={c("text-sm font-bold dark:text-white", "text-sm font-bold")}>
                   {item.sell_price != null ? `¥${item.sell_price.toLocaleString()}` : "-"}
                 </div>
                 {item.sell_price != null && krwRate != null && (
-                  <div className="text-xs text-gray-500">
+                  <div className={c("text-xs text-gray-500 dark:text-gray-300", "text-xs text-gray-500")}>
                     ₩{jpyToKrw(item.sell_price, krwRate).toLocaleString()}
                   </div>
                 )}
@@ -101,21 +108,21 @@ export default function CartContents() {
                   <div className="flex items-center gap-1">
                     <button
                       onClick={() => updateQuantity(item.id, item.quantity - 1)}
-                      className="w-6 h-6 border rounded"
+                      className="w-6 h-6 border border-gray-300 dark:border-white dark:text-white rounded"
                     >
                       -
                     </button>
-                    <span className="w-6 text-center text-sm">{item.quantity}</span>
+                    <span className="w-6 text-center text-sm dark:text-white">{item.quantity}</span>
                     <button
                       onClick={() => updateQuantity(item.id, item.quantity + 1)}
-                      className="w-6 h-6 border rounded"
+                      className="w-6 h-6 border border-gray-300 dark:border-white dark:text-white rounded"
                     >
                       +
                     </button>
                   </div>
                   <button
                     onClick={() => removeItem(item.id)}
-                    className="text-gray-400 hover:text-red-500 text-sm ml-1"
+                    className="text-gray-400 dark:text-gray-300 hover:text-red-500 dark:hover:text-red-400 text-sm ml-1"
                     aria-label="삭제"
                   >
                     ✕
@@ -126,13 +133,13 @@ export default function CartContents() {
           ))}
         </ul>
 
-        <div className="mt-4 pt-4 border-t">
+        <div className={c("mt-4 pt-4 border-t border-gray-200 dark:border-gray-700", "mt-4 pt-4 border-t")}>
           <div className="flex justify-between items-center">
-            <span className="font-semibold">합계</span>
-            <span className="text-xl font-bold">¥{totalPrice.toLocaleString()}</span>
+            <span className={c("font-semibold dark:text-white", "font-semibold")}>합계</span>
+            <span className={c("text-xl font-bold dark:text-white", "text-xl font-bold")}>¥{totalPrice.toLocaleString()}</span>
           </div>
           {totalKrw != null && (
-            <div className="flex justify-between items-center text-sm text-gray-500 mt-1">
+            <div className={c("flex justify-between items-center text-sm text-gray-500 dark:text-gray-300 mt-1", "flex justify-between items-center text-sm text-gray-500 mt-1")}>
               <span>원화 환산</span>
               <span>₩{totalKrw.toLocaleString()}</span>
             </div>
@@ -140,10 +147,10 @@ export default function CartContents() {
         </div>
 
         {totalKrw != null && (
-          <div className="mt-3 pt-3 border-t">
-            <div className="flex justify-between items-center text-xs text-gray-500 mb-1">
+          <div className={c("mt-3 pt-3 border-t border-gray-200 dark:border-gray-700", "mt-3 pt-3 border-t")}>
+            <div className={c("flex justify-between items-center text-xs text-gray-500 dark:text-gray-300 mb-1", "flex justify-between items-center text-xs text-gray-500 mb-1")}>
               <span>중고거래 참고가 비율</span>
-              <span className="font-medium text-gray-700">{percent}%</span>
+              <span className={c("font-medium text-gray-700 dark:text-gray-200", "font-medium text-gray-700")}>{percent}%</span>
             </div>
             {!capturing && (
               <input
@@ -157,10 +164,12 @@ export default function CartContents() {
               />
             )}
             <div className="flex justify-between items-center text-sm mt-1">
-              <span className="text-gray-500">참고 금액</span>
+              <span className={c("text-gray-500 dark:text-gray-300", "text-gray-500")}>참고 금액</span>
               <span className="text-right">
-                <span className="font-bold text-base">¥{referenceAmountJpy.toLocaleString()}</span>
-                <span className="block text-xs text-gray-500">
+                <span className={c("font-bold text-base dark:text-white", "font-bold text-base")}>
+                  ¥{referenceAmountJpy.toLocaleString()}
+                </span>
+                <span className={c("block text-xs text-gray-500 dark:text-gray-300", "block text-xs text-gray-500")}>
                   ₩{referenceAmount?.toLocaleString()}
                 </span>
               </span>
