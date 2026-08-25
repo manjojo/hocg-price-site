@@ -29,6 +29,7 @@ export default function CartContents() {
 
   const totalKrw = krwRate != null ? jpyToKrw(totalPrice, krwRate) : null;
   const referenceAmount = totalKrw != null ? Math.round((totalKrw * percent) / 100) : null;
+  const referenceAmountJpy = Math.round((totalPrice * percent) / 100);
 
   async function handleDownload() {
     if (!captureRef.current) return;
@@ -157,7 +158,12 @@ export default function CartContents() {
             )}
             <div className="flex justify-between items-center text-sm mt-1">
               <span className="text-gray-500">참고 금액</span>
-              <span className="font-bold">₩{referenceAmount?.toLocaleString()}</span>
+              <span className="text-right">
+                <span className="font-bold">₩{referenceAmount?.toLocaleString()}</span>
+                <span className="block text-xs text-gray-500">
+                  ¥{referenceAmountJpy.toLocaleString()}
+                </span>
+              </span>
             </div>
           </div>
         )}
